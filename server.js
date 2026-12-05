@@ -1,8 +1,10 @@
 const express = require('express');  
+const cors = require('cors');
 const nedb = require('@seald-io/nedb');
 const bodyParser = require('body-parser');
 const port = 3000;
 const db = new nedb({ filename: './books.db', autoload: true });
+
 
 const app = express();
 
@@ -10,6 +12,8 @@ const app = express();
 app.use(bodyParser.urlencoded({ extended: false }));
 // Permite ler dados no formato JSON (essencial para o Insomnia)
 app.use(express.json());
+
+app.use(cors());
 
 
 
